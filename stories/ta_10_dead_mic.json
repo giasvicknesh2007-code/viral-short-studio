@@ -1,0 +1,66 @@
+{
+  "title": "மைக் ஆன்ல இருக்கு (Dead Mic)",
+  "output": "../output/ta_10_dead_mic.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [96, 178, 255],
+  "mote_color": [165, 210, 255],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_10/f1_studio_night.jpg",
+      "text": "ராத்திரி பன்னிரண்டு மணிக்கு தனியா ஸ்டுடியோல வாய்ஸ் ரெக்கார்ட் பண்ணிட்டு இருந்தேன். முழுக்க சைலண்ட்.",
+      "rate": "+2%",
+      "pitch": "-2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "../scenes/ta_10/f2_waveform_spike.jpg",
+      "text": "நான் பேசாம நிறுத்தினேன்... ஆனா ஸ்கிரீன்ல மைக் வேவ் மட்டும் இன்னும் மேல ஏறிட்டே இருந்துச்சு!",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "style": "tense",
+      "camera": "push",
+      "sfx": "heartbeat",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_10/f3_headphones.jpg",
+      "text": "கை நடுங்க ஹெட்ஃபோனை எடுத்துப் போட்டேன்... ஆனா பின்னாடி ஏதோ மூச்சு சத்தம்!",
+      "rate": "-6%",
+      "pitch": "-6Hz",
+      "style": "whisper_cold",
+      "camera": "dread_zoom",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.28
+    },
+    {
+      "scene": "../scenes/ta_10/f4_mic_shadow.jpg",
+      "text": "திரும்பிப் பார்த்தா ரூம் காலி... ஆனா ஹெட்ஃபோன்ல மட்டும் கேட்டுச்சு:",
+      "rate": "+4%",
+      "pitch": "-3Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_10/f4_mic_shadow.jpg",
+      "text": "நான் இன்னும் உன் ரூம்ல தான் இருக்கேன்.",
+      "voice": "ta-IN-PallaviNeural",
+      "rate": "-16%",
+      "pitch": "-14Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.30
+    }
+  ]
+}

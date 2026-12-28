@@ -1,0 +1,66 @@
+{
+  "title": "கடைசி பஸ் (The Last Bus)",
+  "output": "../output/ta_04_last_bus.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [255, 138, 72],
+  "mote_color": [255, 185, 130],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_04/f1_bus_stop.jpg",
+      "text": "ராத்திரி பதினோரு மணிக்கு மலைப் பாதைல கடைசி பஸ் ஏறினேன். உள்ள நான் மட்டும் தான் இருந்தேன்.",
+      "rate": "+4%",
+      "pitch": "-1Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "../scenes/ta_04/f2_empty_seats.jpg",
+      "text": "ஒவ்வொரு தெருவிளக்கு தாண்டும்போதும் பின்னாடி சீட்ல யாரோ உட்கார மாதிரி நிழல் அதிகமாகிட்டே போச்சு.",
+      "rate": "+2%",
+      "pitch": "-3Hz",
+      "style": "tense",
+      "camera": "sway",
+      "sfx": "heartbeat",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_04/f3_mirror_crowd.jpg",
+      "text": "கண்ணாடியில பார்த்தா... எல்லா சீட்டும் நிரம்பிடுச்சு. ஆனா ஒரே ஒரு சத்தமும் இல்ல!",
+      "rate": "-4%",
+      "pitch": "-5Hz",
+      "style": "whisper_cold",
+      "camera": "dread_zoom",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.28
+    },
+    {
+      "scene": "../scenes/ta_04/f4_conductor.jpg",
+      "text": "கண்டக்டர் என் பக்கத்துல வந்து சிரிச்சிட்டே மெதுவா சொன்னார்...",
+      "rate": "+2%",
+      "pitch": "-4Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_04/f4_conductor.jpg",
+      "text": "இன்னும் ஒரே ஒரு சீட் தான் பாக்கி தம்பி.",
+      "voice": "ta-LK-KumarNeural",
+      "rate": "-14%",
+      "pitch": "-16Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.25
+    }
+  ]
+}

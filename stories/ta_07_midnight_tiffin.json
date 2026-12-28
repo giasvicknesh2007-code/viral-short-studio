@@ -1,0 +1,66 @@
+{
+  "title": "டிபன் பாக்ஸ் (Midnight Tiffin)",
+  "output": "../output/ta_07_midnight_tiffin.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [255, 212, 84],
+  "mote_color": [255, 232, 165],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_07/f1_train_berth.jpg",
+      "text": "நைட் ட்ரெயின்ல மேல் பெர்த்ல தனியா தூங்கிட்டு இருந்தேன். அப்போ அம்மா கொடுத்த டிபன் பாக்ஸ் சத்தம் கேட்டுச்சு.",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "style": "normal",
+      "camera": "sway",
+      "pause_after": 0.24
+    },
+    {
+      "scene": "../scenes/ta_07/f2_tiffin_open.jpg",
+      "text": "கண்ணை முழிச்சுப் பார்த்தா, பூட்டு போட்ட டிபன் பாக்ஸ் தானா திறந்து கிடக்கு... மூணு இட்லி காணோம்!",
+      "rate": "+6%",
+      "pitch": "+1Hz",
+      "style": "tense",
+      "camera": "flicker_push",
+      "sfx": "knocks",
+      "pause_after": 0.28
+    },
+    {
+      "scene": "../scenes/ta_07/f3_dark_aisle.jpg",
+      "text": "அந்த கம்பார்ட்மெண்ட்ல வேற யாரும் இல்லையேன்னு சுத்திப் பார்த்தேன்...",
+      "rate": "-4%",
+      "pitch": "-5Hz",
+      "style": "whisper_cold",
+      "camera": "peek_right",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.26
+    },
+    {
+      "scene": "../scenes/ta_07/f4_hungry_ghost.jpg",
+      "text": "எதிர் பெர்த்ல ஒரு தாத்தா பேய் வாயை தொடைச்சிட்டு உட்கார்ந்துருக்கு!",
+      "rate": "+6%",
+      "pitch": "+2Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.26
+    },
+    {
+      "scene": "../scenes/ta_07/f4_hungry_ghost.jpg",
+      "text": "இட்லி சூப்பரா இருக்கு தம்பி... சட்னி மட்டும் கொஞ்சம் குறையுது!",
+      "voice": "ta-MY-SuryaNeural",
+      "rate": "-8%",
+      "pitch": "-12Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.15
+    }
+  ]
+}

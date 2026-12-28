@@ -1,0 +1,66 @@
+{
+  "title": "கிணற்று நிழல் (Shadow in the Well)",
+  "output": "../output/ta_06_well_shadow.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [102, 232, 152],
+  "mote_color": [175, 245, 200],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_06/f1_well_moon.jpg",
+      "text": "ஊர்ல இருக்கிற பழைய கிணத்துப் பக்கம் ராத்திரி பன்னிரண்டு மணிக்குப் போகாதேன்னு தாத்தா சொல்லுவாரு.",
+      "rate": "+2%",
+      "pitch": "-2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "../scenes/ta_06/f2_rope_pull.jpg",
+      "text": "ஒரு நாள் தாகம் தாங்காம வாளியை விட்டேன்... ஆனா தண்ணி நிரம்பாமலே கயிறு பயங்கரமா இழுத்துச்சு!",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "style": "tense",
+      "camera": "knock_shake",
+      "sfx": "heartbeat",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_06/f3_water_look.jpg",
+      "text": "குனிஞ்சு உள்ள பார்த்தேன்... நிலா வெளிச்சத்துல என் நிழல் மட்டும் அசையுது.",
+      "rate": "-6%",
+      "pitch": "-6Hz",
+      "style": "whisper_cold",
+      "camera": "dread_zoom",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_06/f4_wet_hands.jpg",
+      "text": "திடீர்னு ஈரமான ரெண்டு கைகள் கயிறை பிடிச்சு மேல வந்துச்சு!",
+      "rate": "+6%",
+      "pitch": "-2Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_06/f4_wet_hands.jpg",
+      "text": "தண்ணி மட்டும் போதாது... நீயும் வா.",
+      "voice": "ta-IN-PallaviNeural",
+      "rate": "-16%",
+      "pitch": "-14Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.25
+    }
+  ]
+}
