@@ -1,0 +1,111 @@
+{
+  "title": "The Roommate Rule",
+  "output": "output/ghost_story_short.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "mood": "horror",
+  "default_voice": "en-US-AndrewNeural",
+  "beats": [
+    {
+      "scene": "scenes/scene_1.jpg",
+      "text": "So my new apartment had only one rule: never answer the knock after 2 AM.",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.22
+    },
+    {
+      "scene": "scenes/scene_2.jpg",
+      "text": "Naturally, I thought the landlord was just being dramatic.",
+      "rate": "+6%",
+      "pitch": "+3Hz",
+      "style": "normal",
+      "camera": "sway",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "scenes/scene_3.jpg",
+      "text": "Until Tuesday at 2:14 AM... three slow knocks on my bedroom door.",
+      "rate": "+2%",
+      "pitch": "-2Hz",
+      "style": "tense",
+      "camera": "knock_shake",
+      "sfx": "knocks",
+      "sfx_keyword": "three",
+      "pause_after": 0.18
+    },
+    {
+      "scene": "scenes/scene_3.jpg",
+      "text": "Not the front door. My bedroom door.",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "style": "tense",
+      "camera": "push",
+      "pause_after": 0.38
+    },
+    {
+      "scene": "scenes/scene_4.jpg",
+      "text": "I lived alone.",
+      "rate": "-10%",
+      "pitch": "-6Hz",
+      "style": "whisper_cold",
+      "camera": "dread_zoom",
+      "duck_music": true,
+      "sfx": "heartbeat",
+      "pause_after": 0.45
+    },
+    {
+      "scene": "scenes/scene_5.jpg",
+      "text": "So I peeked through the keyhole, ready to roast whoever broke in...",
+      "rate": "+5%",
+      "pitch": "+0Hz",
+      "style": "tense",
+      "camera": "peek_right",
+      "sfx": "riser_end",
+      "pause_after": 0.18
+    },
+    {
+      "scene": "scenes/scene_6.jpg",
+      "text": "and saw a pale grin staring right back.",
+      "rate": "+2%",
+      "pitch": "-3Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "scenes/scene_7.jpg",
+      "text": "I screamed, Who's there?!",
+      "rate": "+10%",
+      "pitch": "+6Hz",
+      "style": "urgent",
+      "camera": "smash_cut",
+      "sfx": "boom_soft",
+      "pause_after": 0.32
+    },
+    {
+      "scene": "scenes/scene_7.jpg",
+      "text": "And from inside my closet, it whispered...",
+      "rate": "-6%",
+      "pitch": "-5Hz",
+      "style": "tense",
+      "camera": "push",
+      "pause_after": 0.32
+    },
+    {
+      "scene": "scenes/scene_7.jpg",
+      "text": "Wrong side, bro.",
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-14%",
+      "pitch": "-16Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.15
+    }
+  ]
+}
