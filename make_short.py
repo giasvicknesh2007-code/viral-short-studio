@@ -245,18 +245,25 @@ def make_vignette(w, h, strength=0.50):
     return v[:, :, None].astype(np.float32)
 
 
+def has_non_latin(text):
+    return any(ord(ch) > 0x024F for ch in text)
+
+
 def group_captions(words):
     chunks, cur = [], []
     for w in words:
         if cur:
             p = cur[-1]
+            indic = has_non_latin(w["word"]) or has_non_latin(p["word"])
+            max_words = 2 if indic else 3
+            max_chars = 16 if indic else 18
             same = (
                 p["scene"] == w["scene"]
                 and p["style"] == w["style"]
-                and len(cur) < 3
+                and len(cur) < max_words
                 and not p["word"].endswith((".", "!", "?", ":", "..."))
                 and (w["start"] - p["end"]) < 0.35
-                and sum(len(x["word"]) for x in cur) + len(w["word"]) <= 18
+                and sum(len(x["word"]) for x in cur) + len(w["word"]) <= max_chars
             )
             if not same:
                 chunks.append(cur)
@@ -275,11 +282,11 @@ def group_captions(words):
     ]
 
 
-def draw_caption(frame, chunk, t, w, h, font_path, font_cache):
+def draw_caption(frame, chunk, t, w, h, font_path, font_cache, caption_scale=1.0, accent_rgb=None):
     words = chunk["words"]
     style = chunk["style"]
     is_ghost = style == "ghost"
-    base_sz = 92 if is_ghost else (84 if style in ("whisper_cold", "scare") else 78)
+    base_sz = int((92 if is_ghost else (84 if style in ("whisper_cold", "scare") else 78)) * caption_scale)
     pop_sz = int(base_sz * 1.13)
     draw = ImageDraw.Draw(frame)
 
@@ -296,6 +303,8 @@ def draw_caption(frame, chunk, t, w, h, font_path, font_cache):
     if act == -1 and t >= words[-1]["start"]:
         act = len(words) - 1
 
+    norm_hi = tuple(accent_rgb) if accent_rgb else (255, 212, 68)
+    norm_gl = tuple(max(0, c - 20) for c in norm_hi)
     palette = {
         "ghost": ((255, 58, 78), (240, 248, 255), (10, 0, 4), (255, 30, 60)),
         "whisper_cold": ((120, 238, 255), (220, 246, 255), (0, 8, 16), (60, 200, 255)),
@@ -303,17 +312,18 @@ def draw_caption(frame, chunk, t, w, h, font_path, font_cache):
         "scare": ((82, 232, 255), (255, 255, 255), (0, 0, 0), (30, 180, 255)),
         "urgent": ((82, 232, 255), (255, 255, 255), (0, 0, 0), (30, 180, 255)),
     }
-    hi_col, lo_col, st_col, gl_col = palette.get(style, ((255, 212, 68), (255, 255, 255), (0, 0, 0), (255, 190, 40)))
+    hi_col, lo_col, st_col, gl_col = palette.get(style, (norm_hi, (255, 255, 255), (0, 0, 0), norm_gl))
 
     dt_in = max(0.0, t - chunk["start"])
     enter_y = int((1.0 - ease_out_cubic(dt_in / 0.14)) * 26)
     sx = int(math.sin(t * 72.0) * 6) if is_ghost else 0
     sy = int(math.cos(t * 58.0) * 4) if is_ghost else 0
 
-    space_w = 22
+    space_w = 24
     items = []
     for i, wd in enumerate(words):
-        lbl = wd["word"].upper()
+        raw_lbl = wd["word"]
+        lbl = raw_lbl if has_non_latin(raw_lbl) else raw_lbl.upper()
         is_a = i == act
         fnt = gf(pop_sz if is_a else base_sz)
         bb = draw.textbbox((0, 0), lbl, font=fnt)
@@ -322,15 +332,15 @@ def draw_caption(frame, chunk, t, w, h, font_path, font_cache):
     lines, cw_acc = [[]], 0
     for it in items:
         add = it[2] + (space_w if lines[-1] else 0)
-        if lines[-1] and cw_acc + add > int(w * 0.85):
+        if lines[-1] and cw_acc + add > int(w * 0.88):
             lines.append([it])
             cw_acc = it[2]
         else:
             lines[-1].append(it)
             cw_acc += add
 
-    cy = int(h * (0.688 if is_ghost else 0.71))
-    gap = 124 if is_ghost else 112
+    cy = int(h * (0.695 if is_ghost else 0.72))
+    gap = int((124 if is_ghost else 112) * max(0.88, caption_scale))
     y0 = cy - ((len(lines) - 1) * gap) // 2 + enter_y + sy
 
     for li, line in enumerate(lines):
@@ -339,10 +349,10 @@ def draw_caption(frame, chunk, t, w, h, font_path, font_cache):
         yb = y0 + li * gap
         for lbl, fnt, ww, is_a in line:
             y = yb - (10 if is_a else 0)
-            draw.text((x + 5, y + 8), lbl, font=fnt, fill=(0, 0, 0), stroke_width=11, stroke_fill=(0, 0, 0))
+            draw.text((x + 5, y + 8), lbl, font=fnt, fill=(0, 0, 0), stroke_width=10, stroke_fill=(0, 0, 0))
             if is_a:
-                draw.text((x, y), lbl, font=fnt, fill=gl_col, stroke_width=13, stroke_fill=st_col)
-            draw.text((x, y), lbl, font=fnt, fill=hi_col if is_a else lo_col, stroke_width=9, stroke_fill=st_col)
+                draw.text((x, y), lbl, font=fnt, fill=gl_col, stroke_width=12, stroke_fill=st_col)
+            draw.text((x, y), lbl, font=fnt, fill=hi_col if is_a else lo_col, stroke_width=8, stroke_fill=st_col)
             x += ww + space_w
 
 
@@ -359,7 +369,14 @@ async def build(story_path):
     default_voice = cfg.get("default_voice", "en-US-AndrewNeural")
     out_mp4 = os.path.join(base_dir, cfg.get("output", "output/short.mp4"))
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
-    font_path = find_font(base_dir)
+    caption_scale = float(cfg.get("caption_scale", 1.0))
+    accent_rgb = cfg.get("accent_color")
+    mote_rgb = tuple(cfg.get("mote_color", [255, 225, 180]))
+    if cfg.get("font"):
+        cand = cfg["font"] if os.path.isabs(cfg["font"]) else os.path.join(base_dir, cfg["font"])
+        font_path = cand if os.path.exists(cand) else find_font(base_dir)
+    else:
+        font_path = find_font(base_dir)
 
     with tempfile.TemporaryDirectory(prefix="viral_short_") as work:
         print(f"[1/3] Generating voiceover ({len(cfg['beats'])} beats)...")
@@ -609,11 +626,11 @@ async def build(story_path):
                 my = (my0[m] + mvy[m] * tf) % h
                 r = mr[m] * (1.3 if misty else 0.9)
                 a = int(255 * ma[m] * (0.65 if misty else 0.35))
-                odraw.ellipse((mx - r, my - r, mx + r, my + r), fill=(150, 240, 255, a) if misty else (255, 225, 180, a))
+                odraw.ellipse((mx - r, my - r, mx + r, my + r), fill=(150, 240, 255, a) if misty else (*mote_rgb, a))
 
             for ch in captions:
                 if ch["start"] <= tf <= ch["end"]:
-                    draw_caption(frame, ch, tf, w, h, font_path, font_cache)
+                    draw_caption(frame, ch, tf, w, h, font_path, font_cache, caption_scale=caption_scale, accent_rgb=accent_rgb)
                     break
 
             proc.stdin.write(frame.tobytes())

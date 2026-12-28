@@ -1,0 +1,75 @@
+{
+  "title": "லிஃப்ட் நம்பர் 4 (Lift Number 4)",
+  "output": "../output/ta_01_lift_number_4.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [122, 255, 168],
+  "mote_color": [170, 255, 210],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_01/f1_lift.jpg",
+      "text": "நம்ம அப்பார்ட்மெண்ட் லிஃப்ட்ல ஒரு விசித்திர ரூல் இருக்கு: ராத்திரி பன்னிரண்டு மணிக்கு மேல நாலாவது ஃப்ளோர் பட்டனை அழுத்தக்கூடாது.",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.22
+    },
+    {
+      "scene": "../scenes/ta_01/f2_press.jpg",
+      "text": "நானும் சும்மா பயமுறுத்துறாங்கன்னு சிரிச்சுட்டேன். ஆனா ஒரு நாள் என் கை தப்பி பட்டனைத் தொட்டுடுச்சு!",
+      "rate": "+10%",
+      "pitch": "+3Hz",
+      "style": "normal",
+      "camera": "sway",
+      "pause_after": 0.26
+    },
+    {
+      "scene": "../scenes/ta_01/f3_freeze.jpg",
+      "text": "லிஃப்ட் அப்படியே நின்னுடுச்சு... லைட்லாம் துடிக்க ஆரம்பிச்சுச்சு... பின்னாடி யாரோ மூச்சு விடுற சத்தம்!",
+      "rate": "+2%",
+      "pitch": "-3Hz",
+      "style": "tense",
+      "camera": "knock_shake",
+      "sfx": "knocks",
+      "pause_after": 0.35
+    },
+    {
+      "scene": "../scenes/ta_01/f3_freeze.jpg",
+      "text": "நான் மட்டும் தனியா இருந்தேன்.",
+      "rate": "-8%",
+      "pitch": "-6Hz",
+      "style": "whisper_cold",
+      "camera": "dread_zoom",
+      "duck_music": true,
+      "sfx": "heartbeat",
+      "pause_after": 0.38
+    },
+    {
+      "scene": "../scenes/ta_01/f5_twist.jpg",
+      "text": "பயந்து திரும்பிப் பார்த்தா, ஒரு பேய் சிரிச்சிட்டே நிக்குது!",
+      "rate": "+6%",
+      "pitch": "+2Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.28
+    },
+    {
+      "scene": "../scenes/ta_01/f5_twist.jpg",
+      "text": "அஞ்சுல நிப்பாட்டுங்கண்ணா... வெயிட் பண்ணி சலிச்சுப்போச்சு!",
+      "voice": "ta-IN-PallaviNeural",
+      "rate": "-6%",
+      "pitch": "-12Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.15
+    }
+  ]
+}

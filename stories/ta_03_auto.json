@@ -1,0 +1,75 @@
+{
+  "title": "ஆட்டோ அண்ணா (The Last Auto)",
+  "output": "../output/ta_03_last_auto.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [255, 198, 72],
+  "mote_color": [255, 226, 155],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_03/f1_rain_wide.jpg",
+      "text": "ராத்திரி ரெண்டு மணிக்கு மழையில தனியா நின்னேன். அப்போ ஒரு ஆட்டோ வந்து நின்னுச்சு... டிரைவர் முகமே தெரியல!",
+      "rate": "+8%",
+      "pitch": "+2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.24
+    },
+    {
+      "scene": "../scenes/ta_03/f2_guy_wait.jpg",
+      "text": "வீட்டுக்குப் போக அவசரமா ஏறி உட்கார்ந்துட்டேன். ஆட்டோ செம ஸ்பீடா போச்சு... ஆனா ரோட்டுல ஒரே ஒரு சத்தமும் இல்ல!",
+      "rate": "+8%",
+      "pitch": "+1Hz",
+      "style": "normal",
+      "camera": "sway",
+      "pause_after": 0.28
+    },
+    {
+      "scene": "../scenes/ta_03/f3_auto_close.jpg",
+      "text": "பக்கத்துல ஒரு சுடுகாடு வரும்போது வண்டி சடன்னா நின்னுடுச்சு! என் நெஞ்சு படபடன்னு அடிச்சுக்குச்சு.",
+      "rate": "+2%",
+      "pitch": "-3Hz",
+      "style": "tense",
+      "camera": "knock_shake",
+      "sfx": "heartbeat",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_03/f3_auto_close.jpg",
+      "text": "டிரைவர் மெதுவா தலையைத் திருப்பினார்...",
+      "rate": "-6%",
+      "pitch": "-5Hz",
+      "style": "whisper_cold",
+      "camera": "push",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "../scenes/ta_03/f4_driver_grin.jpg",
+      "text": "கண்களே இல்லாம... வெறும் புன்னகை மட்டும்!",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_03/f4_driver_grin.jpg",
+      "text": "டபிள் சார்ஜ் ஆகும் தம்பி... ஜிபே இருக்கா?",
+      "voice": "ta-IN-ValluvarNeural",
+      "rate": "-12%",
+      "pitch": "-16Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.20
+    }
+  ]
+}

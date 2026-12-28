@@ -1,0 +1,66 @@
+{
+  "title": "கண்ணாடி பின்னாடி (Behind the Mirror)",
+  "output": "../output/ta_02_behind_mirror.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "../fonts/HindMadurai-Bold.ttf",
+  "caption_scale": 0.78,
+  "accent_color": [155, 220, 255],
+  "mote_color": [205, 232, 255],
+  "default_voice": "ta-IN-ValluvarNeural",
+  "beats": [
+    {
+      "scene": "../scenes/ta_02/f1_wide.jpg",
+      "text": "பாட்டி சொன்னாங்க: ராத்திரி மூணு மணிக்கு கண்ணாடியில உன்னையே ரொம்ப நேரம் பார்க்காதே!",
+      "rate": "+2%",
+      "pitch": "-2Hz",
+      "style": "normal",
+      "camera": "flicker_push",
+      "pause_after": 0.25
+    },
+    {
+      "scene": "../scenes/ta_02/f2_face.jpg",
+      "text": "ஒரு நாள் தூக்கம் வராம முகம் கழுவினேன். தலை தூக்கிப் பார்த்தேன்... என் பிம்பம் மட்டும் ஸ்லோவா இருந்தது.",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "style": "tense",
+      "camera": "dread_zoom",
+      "sfx": "heartbeat",
+      "pause_after": 0.35
+    },
+    {
+      "scene": "../scenes/ta_02/f3_mirror_cold.jpg",
+      "text": "நான் கண்ணை சிமிட்டினேன்... ஆனா கண்ணாடியில இருக்கிறவன் சிமிட்டல!",
+      "rate": "-6%",
+      "pitch": "-6Hz",
+      "style": "whisper_cold",
+      "camera": "peek_right",
+      "duck_music": true,
+      "sfx": "riser_end",
+      "pause_after": 0.30
+    },
+    {
+      "scene": "../scenes/ta_02/f4_reflection_scare.jpg",
+      "text": "பயத்துல ஒரு அடி பின்னாடி நகர்ந்தேன்... ஆனா அவன் மட்டும் கிட்ட வந்தான்!",
+      "rate": "+4%",
+      "pitch": "-3Hz",
+      "style": "scare",
+      "camera": "smash_jitter",
+      "sfx": "boom",
+      "pause_after": 0.32
+    },
+    {
+      "scene": "../scenes/ta_02/f4_reflection_scare.jpg",
+      "text": "வெளியே வரட்டுமா?",
+      "voice": "ta-LK-KumarNeural",
+      "rate": "-16%",
+      "pitch": "-16Hz",
+      "style": "ghost",
+      "camera": "punch_twist",
+      "duck_music": true,
+      "sfx": "sting_after",
+      "pause_after": 1.25
+    }
+  ]
+}
