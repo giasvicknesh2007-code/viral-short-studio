@@ -1,0 +1,233 @@
+"""External application bridges (OpenToonz, Krita, Blender 5.3.1) & project ZIP backups."""
+
+from __future__ import annotations
+
+import shutil
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+from typing import Any, Optional
+
+from nexora.db import db_session, log_history, utc_now
+from nexora.services.animation.series import get_episode, get_series
+from nexora.services.animation.storyboard import get_anim_scene, update_anim_scene
+from nexora.storage import slugify, unique_destination
+
+
+def generate_opentoonz_scene(scene_id: int, db_path: Optional[Path] = None) -> Path:
+    """Create a valid OpenToonz .tnz XML scene file & project structure for frame-by-frame animation."""
+    sc = get_anim_scene(scene_id, db_path=db_path)
+    if not sc:
+        raise ValueError("Animation scene not found.")
+
+    ot_scenes_dir = Path(sc["ep_folder"]) / "opentoonz" / "scenes"
+    ot_scenes_dir.mkdir(parents=True, exist_ok=True)
+    fps = int(sc["fps"])
+    width = int(sc["ep_width"])
+    height = int(sc["ep_height"])
+    frames = max(1, int(sc["duration_frames"]))
+    ar = round(width / max(1, height), 5)
+
+    # OpenToonz .tnz XML structure
+    tnz = ET.Element("tnz", attrib={"framecount": str(frames), "version": "71.1"})
+    gen = ET.SubElement(tnz, "generator")
+    gen.text = "NEXORA 2D Animation Studio"
+
+    properties = ET.SubElement(tnz, "properties")
+    cameras = ET.SubElement(properties, "cameras")
+    camera = ET.SubElement(cameras, "camera")
+    ET.SubElement(camera, "cameraSize").text = f"{round(width / 120.0, 2)} {round(height / 120.0, 2)}"
+    ET.SubElement(camera, "cameraRes").text = f"{width} {height}"
+    ET.SubElement(camera, "cameraXPrevalence").text = "1"
+    ET.SubElement(camera, "interestRect").text = f"0 0 {width - 1} {height - 1}"
+    ET.SubElement(properties, "outputs")
+    ET.SubElement(properties, "cleanupParameters")
+    ET.SubElement(properties, "format").text = "png"
+    ET.SubElement(properties, "frameRate").text = str(fps)
+    ET.SubElement(properties, "aspectRatio").text = str(ar)
+
+    # Level set listing background layers & character animation sequence
+    level_set = ET.SubElement(tnz, "levelSet")
+    levels = ET.SubElement(level_set, "levels")
+
+    col_entries: list[tuple[str, str]] = []
+    for key, label in (
+        ("bg_layer_path", "BG_Layer"),
+        ("mg_layer_path", "MG_Layer"),
+        ("fg_layer_path", "FG_Layer"),
+        ("fx_layer_path", "FX_Layer"),
+    ):
+        p = sc.get(key) or ""
+        if p and Path(p).exists():
+            lvl = ET.SubElement(levels, "level", attrib={"id": label})
+            ET.SubElement(lvl, "info", attrib={"dpix": "120", "dpiy": "120"})
+            ET.SubElement(lvl, "path").text = str(Path(p).resolve())
+            col_entries.append((label, "image"))
+
+    # Primary character animation column
+    char_lvl = ET.SubElement(levels, "level", attrib={"id": "CHAR_Anim"})
+    ET.SubElement(char_lvl, "info", attrib={"dpix": "120", "dpiy": "120"})
+    ET.SubElement(char_lvl, "path").text = str(Path(sc["sequence_dir"]).resolve())
+    col_entries.append(("CHAR_Anim", "sequence"))
+
+    # Xsheet columns
+    xsheet = ET.SubElement(tnz, "xsheet")
+    columns = ET.SubElement(xsheet, "columns")
+    for idx, (label, _kind) in enumerate(col_entries, start=1):
+        col = ET.SubElement(columns, "levelColumn", attrib={"id": str(idx)})
+        ET.SubElement(col, "status").text = "0"
+        cells = ET.SubElement(col, "cells")
+        ET.SubElement(cells, "cell").text = f"0 {frames} {label} 1 0"
+        ET.SubElement(col, "name").text = label
+
+    ET.indent(tnz, space="  ")
+    xml_text = '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(tnz, encoding="unicode") + "\n"
+    fname = f"sc{sc['scene_number']:03d}_{slugify(sc['shot_number'], 'shot')}.tnz"
+    out_path = unique_destination(ot_scenes_dir, fname)
+    out_path.write_text(xml_text, encoding="utf-8")
+
+    update_anim_scene(scene_id, opentoonz_scene_path=str(out_path), db_path=db_path)
+    log_history("animation_opentoonz", "tnz_generated", f"Generated OpenToonz scene {out_path.name}", db_path=db_path)
+    return out_path
+
+
+def generate_blender_2d_fx_script(
+    scene_id: int,
+    fx_type: str = "impact_burst",
+    db_path: Optional[Path] = None,
+) -> Path:
+    """Create an optional Blender 5.3.1 headless Python script for 2D/3D slapstick FX overlays."""
+    sc = get_anim_scene(scene_id, db_path=db_path)
+    if not sc:
+        raise ValueError("Animation scene not found.")
+    fx_dir = Path(sc["ep_folder"]) / "blender_fx"
+    fx_dir.mkdir(parents=True, exist_ok=True)
+    w = int(sc["ep_width"])
+    h = int(sc["ep_height"])
+    fps = int(sc["fps"])
+    frames = min(48, max(12, int(sc["duration_frames"])))
+    base = f"sc{sc['scene_number']:03d}_{slugify(sc['shot_number'])}_{slugify(fx_type)}"
+    out_pattern = fx_dir / f"{base}_####.png"
+
+    script = f'''"""Optional Blender 5.3.1 2D/3D Cartoon FX script ({fx_type}).
+Generated by NEXORA 2D Animation Studio.
+Run headless:
+    blender --background --python "{base}.py"
+"""
+import math
+import bpy
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [i.identifier for i in scene.render.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
+scene.render.resolution_x = {w}
+scene.render.resolution_y = {h}
+scene.render.resolution_percentage = 100
+scene.render.fps = {fps}
+scene.render.film_transparent = True
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+scene.frame_start = 1
+scene.frame_end = {frames}
+
+# Camera
+cam_data = bpy.data.cameras.new("FXCam")
+cam = bpy.data.objects.new("FXCam", cam_data)
+scene.collection.objects.link(cam)
+cam.location = (0.0, -6.0, 0.0)
+cam.rotation_euler = (math.pi / 2.0, 0.0, 0.0)
+scene.camera = cam
+
+# Simple cartoon {fx_type} star burst rays
+mat = bpy.data.materials.new("FXGlow")
+mat.use_nodes = True
+bsdf = mat.node_tree.nodes.get("Principled BSDF")
+if bsdf:
+    bsdf.inputs["Base Color"].default_value = (1.0, 0.85, 0.15, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.2
+
+for i in range(8):
+    angle = (2.0 * math.pi * i) / 8.0
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.14, depth=1.1, location=(math.cos(angle) * 0.8, 0.0, math.sin(angle) * 0.8))
+    obj = bpy.context.active_object
+    obj.rotation_euler = (0.0, -angle + math.pi / 2.0, 0.0)
+    obj.data.materials.append(mat)
+    obj.scale = (0.1, 0.1, 0.1)
+    obj.keyframe_insert(data_path="scale", frame=1)
+    obj.scale = (1.2, 1.2, 1.2)
+    obj.keyframe_insert(data_path="scale", frame=max(2, {frames} // 3))
+    obj.scale = (0.0, 0.0, 0.0)
+    obj.keyframe_insert(data_path="scale", frame={frames})
+
+scene.render.filepath = r"{out_pattern}"
+bpy.ops.render.render(animation=True)
+'''
+    out_py = unique_destination(fx_dir, f"{base}.py")
+    out_py.write_text(script, encoding="utf-8")
+    update_anim_scene(scene_id, blender_fx_script_path=str(out_py), db_path=db_path)
+    log_history("animation_blender", "fx_script_generated", f"Generated Blender 5.3.1 FX script {out_py.name}", db_path=db_path)
+    return out_py
+
+
+def create_animation_backup(
+    series_id: int,
+    episode_id: Optional[int] = None,
+    label: str = "manual_backup",
+    db_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """Create a safe timestamped ZIP backup of OpenToonz/Krita/storyboard/sequence assets."""
+    series = get_series(series_id, db_path=db_path)
+    if not series:
+        raise ValueError("Series not found.")
+    if episode_id is not None:
+        ep = get_episode(episode_id, db_path=db_path)
+        if not ep:
+            raise ValueError("Episode not found.")
+        source_root = Path(ep["folder_path"])
+        backup_dir = source_root / "backups"
+        prefix = f"ep{ep['episode_number']:03d}_{slugify(label)}"
+    else:
+        source_root = Path(series["folder_path"])
+        backup_dir = source_root / "backups"
+        prefix = f"series_{slugify(label)}"
+
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    zip_path = unique_destination(backup_dir, f"{prefix}.zip")
+
+    # Skip heavy cached MP4 renders and nested backups/ to keep 256GB NVMe clean
+    skip_dirs = {"backups", "scene_renders", "episode_renders"}
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for item in source_root.rglob("*"):
+            if not item.is_file():
+                continue
+            rel = item.relative_to(source_root)
+            if any(part in skip_dirs for part in rel.parts):
+                continue
+            zf.write(item, arcname=str(rel))
+
+    size_bytes = zip_path.stat().st_size if zip_path.exists() else 0
+    now = utc_now()
+    with db_session(db_path) as conn:
+        cur = conn.execute(
+            "INSERT INTO anim_backups (series_id, episode_id, label, backup_zip_path, file_size_bytes, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            (int(series_id), episode_id, label.strip(), str(zip_path), size_bytes, now),
+        )
+        bid = int(cur.lastrowid)
+        row = conn.execute("SELECT * FROM anim_backups WHERE id = ?", (bid,)).fetchone()
+    log_history("animation_backups", "backup_created", f"Created backup {zip_path.name} ({size_bytes} bytes)", db_path=db_path)
+    return dict(row)
+
+
+def list_backups(series_id: Optional[int] = None, db_path: Optional[Path] = None) -> list[dict[str, Any]]:
+    where = "WHERE series_id = ?" if series_id is not None else ""
+    params = (int(series_id),) if series_id is not None else ()
+    with db_session(db_path) as conn:
+        return [dict(r) for r in conn.execute(f"SELECT * FROM anim_backups {where} ORDER BY id DESC", params).fetchall()]
+
+
+def detect_animation_apps() -> dict[str, dict[str, Any]]:
+    apps = {}
+    for key, binary in (("opentoonz", "opentoonz"), ("krita", "krita"), ("blender", "blender"), ("ffmpeg", "ffmpeg")):
+        p = shutil.which(binary)
+        apps[key] = {"available": bool(p), "path": p or ""}
+    return apps

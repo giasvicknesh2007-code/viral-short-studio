@@ -1,0 +1,9 @@
+# NEXORA Universal Video Creation Studio dependencies (local-first, no paid APIs)
+streamlit>=1.38.0
+numpy>=1.26.0
+pandas>=2.2.0
+Pillow>=10.0.0
+requests>=2.31.0
+pytest>=8.0.0
+# Optional local neural TTS (already used by legacy make_short.py)
+# edge-tts>=7.0.0

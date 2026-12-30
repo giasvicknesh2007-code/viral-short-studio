@@ -3,3 +3,5 @@ __pycache__/
 output/*.mp4
 .DS_Store
 Thumbs.db
+nexora_data/
+.pytest_cache/
